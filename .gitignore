@@ -30,8 +30,17 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# local env files (NUNCA commite valores reais)
+.env
+.env.local
+.env.*.local
+
+# zip/temp
+*.zip
+files.zip
+
+# IDE
+.vscode/
 
 # typescript
 *.tsbuildinfo

@@ -1,56 +1,54 @@
-# Welcome to your Expo app 👋
+﻿# 🍞 App Fartura
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+🚧 **EM DESENVOLVIMENTO — NÃO USAR EM PRODUÇÃO** 🚧
 
-## Get started
+Este repositório contém o app móvel **App Fartura** (controle de despensa e compras), construído com [Expo](https://expo.dev) (SDK 58), [React Native](https://reactnative.dev) e [Expo Router](https://docs.expo.dev/router/introduction). Está em fase ativa de desenvolvimento: pode haver bugs, telas incompletas e mudanças frequentes.
 
-1. Install dependencies
+## ⚠️ Segurança — leia antes de clonar ou contribuir
 
+- **Nunca envie arquivos de ambiente reais para o GitHub.** `.env`, `.env.local` e `*.env*` estão no `.gitignore` e **não devem ser commitados**.
+- Copie `.env.example` → `.env.local` e preencha com as suas próprias chaves do Supabase antes de rodar localmente.
+- A chave `EXPO_PUBLIC_SUPABASE_ANON_KEY` é pública por design (prefixo `EXPO_PUBLIC_`), mas **todas as tabelas do Supabase devem ter Row Level Security (RLS)** habilitado.
+- A Edge Function `supabase/functions/delete-account` usa `SUPABASE_SERVICE_ROLE_KEY` apenas do lado do servidor — nunca cole essa chave no app do cliente.
+- Se suspeitar de vazamento de credenciais, gire as chaves no painel do Supabase imediatamente.
+- Veja mais em [SECURITY.md](./SECURITY.md).
+
+## Tecnologias
+
+- Expo SDK 58 · React Native 0.88 (RC) · TypeScript (`strict`)
+- Expo Router (rotas baseadas em arquivos em `src/app/`)
+- Supabase (auth + banco), Zustand (estado), AsyncStorage
+- Reanimated, Gesture Handler, Safe Area Context, Glass Effect
+
+## Como rodar localmente
+
+1. Instale as dependências:
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Configure as variáveis de ambiente:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Edite `.env.local` com a URL e a chave anon do seu projeto Supabase.
 
+3. Inicie o app:
    ```bash
    npx expo start
    ```
+   Abra no Expo Go, emulador Android / simulador iOS ou navegador (`npx expo start --web`).
 
-In the output, you'll find options to open the app in a
+## Scripts
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- `npm start` — inicia o servidor de desenvolvimento
+- `npx expo lint` — linter do Expo
+- `npx tsc --noEmit` — verificação de tipos do TypeScript
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Publicação nas lojas
 
-## Get a fresh project
+Este app **ainda não está publicado** na Google Play Store nem na Apple App Store. Pastas `ios/` e `android/` não existem localmente e são geradas na nuvem com [EAS Build](https://docs.expo.dev/eas/index.md) (Continuous Native Generation).
 
-When you're ready, run:
+## Licença
 
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Veja o arquivo [LICENSE](./LICENSE).

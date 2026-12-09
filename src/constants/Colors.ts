@@ -1,0 +1,16 @@
+export const Colors = {
+  verde: '#2B7A4B',
+  verdeLight: '#D9EEE1',
+  verdeDark: '#1B5E3B',
+  verdeCard: '#E5F4EC',
+  laranja: '#E8851A',
+  laranjaLight: '#FDECC0',
+  laranjaDark: '#994A00',
+  laranjaCard: '#FEF6DC',
+  creme: '#F6F4EC',
+  texto: '#1C1C1E',
+  textoSecundario: '#888888',
+  branco: '#FFFFFF',
+  borda: '#DDDDD5',
+  bordaNav: '#D6D4CC',
+};
